@@ -14,7 +14,20 @@ body {
     transform: translate3d(0, 0, 0);
 }
 
-#container {
+.zombitron-pancarte {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #000;
+    color: #ddd;
+    padding: 50% 0 0 0%;
+    font-family: sans-serif;
+    font-size: 60px;
+}
+
+.zombitron-container {
     transform: translate3d(0, 0, 0);
     background-color: #000000;
     bottom: 0px;

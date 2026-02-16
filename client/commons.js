@@ -17,12 +17,22 @@ var zombiterfaceclass = function (element) {
             this.send({ 'data': { 'connection': this.name } });
         }.bind(this));
     } catch (er) {
-        alert(er);
+        // alert(er);
     }
 }
 
 zombiterfaceclass.prototype = {
     initialize: function () {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = '/zombitron/client/sensors.js';
+        script.onload = script.onreadystatechange = function () {
+            this.sensors = sensors;
+            this.initializeContainer();
+        }.bind(this);
+        document.head.appendChild(script);
+    },
+    initializeContainer: function () {
         // initializing interfaces
         var options = this.element.getAttribute('data-zombitron');
         if (options) {
@@ -64,7 +74,7 @@ zombiterfaceclass.prototype = {
         this.ready = true;
     },
     initDomElements: function (elements) {
-        if(elements){
+        if (elements) {
             elements.forEach(function (element) {
                 var element_options = element.getAttribute('data-zombitron');
                 if (element_options) {
@@ -72,9 +82,9 @@ zombiterfaceclass.prototype = {
                     if (element_options.type) {
                         if (element_options.type === 'container') {
                             this.initDomElements(Array.prototype.slice.call(element.children));
-                        }else{
+                        } else {
                             var callback = this.send.bind(this);
-                            var interface = window.zombitron.sensors.initialize(element, element_options, callback);
+                            var interface = this.sensors.initialize(element, element_options, callback);
                             if (interface.id) {
                                 this.interfaces[interface.id] = interface;
                             }
@@ -120,13 +130,13 @@ zombiterfaceclass.prototype = {
         }.bind(this));
     },
     initializeOrientation: function (options) {
-        this.orientation = new window.zombitron.sensors.Orientation(options);
+        this.orientation = new this.sensors.Orientation(options);
         window.addEventListener("deviceorientation", function (e) {
             this.onIMUEvent(this.orientation, e, options);
         }.bind(this));
     },
     initializeAcceleration: function (options) {
-        this.acceleration = new window.zombitron.sensors.Motion(options);
+        this.acceleration = new this.sensors.Motion(options);
         window.addEventListener("devicemotion", function (e) {
             this.onIMUEvent(this.acceleration, e, options);
         }.bind(this));

@@ -498,4 +498,4 @@ sensors.Motion.prototype.compute = function (event, param) {
     return Math.round(100 * event.acceleration[param] / 360) / 100;
 }
 
-window.zombitron.sensors = sensors;
+// window.zombitron.sensors = sensors;
